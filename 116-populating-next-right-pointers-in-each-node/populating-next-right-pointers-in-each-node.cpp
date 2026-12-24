@@ -18,19 +18,21 @@ public:
 
 class Solution {
 public:
-    void helper(Node*root,int level,map<int,Node*>& mpp){
+    void helper(Node*root,int level,vector<Node*>& lastNode){
         if(root == NULL) return ;
-        if(mpp.find(level) != mpp.end()){
-            root -> next = mpp[level];
+        if(lastNode.size()>level){
+            root -> next = lastNode[level];
+            lastNode[level] = root;
         }
-        mpp[level] = root;
-        helper(root -> right,level + 1, mpp);
-        helper(root -> left,level + 1, mpp);
+        else lastNode.push_back(root);
+        
+        helper(root -> right,level + 1, lastNode);
+        helper(root -> left,level + 1, lastNode);
         return;
     }
     Node* connect(Node* root) {
-        map<int,Node*> mpp;
-        helper(root, 0, mpp);
+        vector<Node*> lastNode;
+        helper(root, 0, lastNode);
         return root;
     }
 };
